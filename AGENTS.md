@@ -7,7 +7,7 @@ An agent skill for draw.io diagrams, installed by copying `skills/drawio/` into 
 ```
 skills/drawio/
 ├── SKILL.md          # short: workflow, silent-failure rules, index of references
-├── references/       # loaded on demand: one per format (architecture, flow, sequence, tables, deployment, timeline, layers), plus style, layout, format, cli, install, and the icon catalogue (icon-catalog.md, icon-index.txt)
+├── references/       # loaded on demand: one per format (architecture, flow, swimlanes, sequence, tables, deployment, timeline, layers), plus style, layout, format, cli, install, and the icon catalogue (icon-catalog.md, icon-index.txt)
 ├── templates/        # one tested .drawio per diagram type
 └── scripts/          # python 3.8+, standard library only: drawio.py, check.py, validate.py, render.py, layout.py
 examples/             # the README gallery: one render per format
@@ -30,6 +30,7 @@ install.sh            # all | claude | pi
   |---|---|
   | `architecture.png` | `architecture-aws` |
   | `flow.png` | `ci-cd-pipeline` |
+  | `swimlanes.png` | `swimlanes` |
   | `sequence.png` | `sequence-place-order` |
   | `tables.png` | `erd-orders` |
   | `deployment.png` | `aws-deployment` |

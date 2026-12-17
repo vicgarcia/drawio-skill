@@ -110,7 +110,7 @@ Coordinates may be negative. When a node needs more room on the left, move it to
 
 **Container:** a cell the nodes are children of (`parent="zone-id"`), with child coordinates relative to it. Use containers when the nesting is the point of the diagram (VPC → AZ → subnet in `deployment.md`), or when the group should move as one unit in the editor. Edges between children of different containers still go at `parent="1"`.
 
-**Swimlane:** a container with a header band (`swimlane;startSize=30;`). Use for lanes by actor or phase. Stack lanes at the same x with increasing y.
+**Swimlane:** a band with a header (`swimlane;startSize=30;`). Use for lanes by actor or phase, stacked at the same x with increasing y. Keep the steps at `parent="1"` over the lanes rather than inside them, so edges between lanes route cleanly (`swimlanes.md`).
 
 ## Letting draw.io lay it out
 

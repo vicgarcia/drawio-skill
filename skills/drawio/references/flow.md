@@ -1,6 +1,6 @@
 # Flow diagrams
 
-Boxes and arrows, grouped in zones. Most engineering diagrams use this format: CI/CD and data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines. System architecture and C4 have their own format, `architecture.md`, which builds on this one. The first part of this file is the format. After it come **recipes**: what the zones, rows and labels mean for each kind of diagram, and which template to copy.
+Boxes and arrows, grouped in zones. Most engineering diagrams use this format: CI/CD and data pipelines, networks, Kubernetes, flowcharts and state machines. System architecture and C4 have their own format, `architecture.md`, which builds on this one; so do processes across actors, `swimlanes.md`. The first part of this file is the format. After it come **recipes**: what the zones, rows and labels mean for each kind of diagram, and which template to copy.
 
 ## The format
 
@@ -101,26 +101,6 @@ No template. Lay it out by hand, or let draw.io place it (`python3 scripts/layou
 - The expected answer continues down; the other exit goes right (failures, pauses) or left (detours that loop back). Label every exit. Leave 120px between a decision and a side box when the label is long.
 - Loops back to an earlier step leave the side box and run up an outside lane into the target's side. Several loops can share the last stretch.
 - A second trigger that joins the flow gets its own short column to the right.
-
-## Recipe: swimlanes
-
-Template: `templates/swimlanes.drawio`: incident response across four lanes (monitoring, on-call engineer, incident commander, support), with a severity decision, a loop back from "resolved?", and work running in parallel lanes.
-
-Use lanes when the question is **who does each step**: a process across teams or roles, a handoff between systems, an approval chain. When there is only one actor, draw a flowchart.
-
-- One lane per actor (a team, role or system), stacked top to bottom, all the same width. Order them by when they first act, so the flow starts top left and works down and right.
-- Lanes are draw.io swimlanes with the title running up the left side:
-  ```xml
-  <mxCell id="lane-oncall" value="On-call engineer" style="swimlane;horizontal=0;startSize=36;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#334155;swimlaneFillColor=#FFFFFF;collapsible=0;" vertex="1" parent="1">
-    <mxGeometry x="20" y="150" width="1640" height="220" as="geometry" />
-  </mxCell>
-  ```
-  Lanes sit edge to edge (each `y` is the previous `y + height`). A lane is 130 tall for one row of steps, 220 for two.
-- Steps stay `parent="1"` with absolute coordinates inside their lane's band, not children of the lane. Edges between children of different containers route badly.
-- **Time runs left to right.** A step that happens later sits further right than the step before it, even in another lane. Steps that happen at the same time share an x.
-- Shapes and colors follow the flowchart recipe: start pill, steps in service colors, decisions as queue diamonds, end states as store pills, failures red. Step labels say what happens, with the tool on the second line (`Declare incident` / `#inc channel · bridge`).
-- An edge into another lane is a handoff: label it with what changes hands (`pages`, `assigns`) when the target alone does not say it. Edges leave a step's bottom or right and enter the next one's top or left.
-- A loop back (`no` from a decision) runs under the steps in its own lane, through waypoints, into the target's bottom.
 
 ## Recipe: state machine
 
