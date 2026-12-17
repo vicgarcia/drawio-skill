@@ -2,25 +2,42 @@
 
 An agent skill for software and infrastructure diagrams in [draw.io](https://www.drawio.com). The agent writes `.drawio` XML, renders it with the draw.io CLI, looks at the PNG, and fixes what it sees before handing the diagram over. Works the same in [Claude Code](https://claude.com/claude-code) and [pi](https://pi.dev).
 
-| Flow | Sequence |
-|---|---|
-| ![Flow diagram](examples/flow.png) | ![Sequence diagram](examples/sequence.png) |
-| **Tables** | **Vendor icons** |
-| ![Table diagram](examples/tables.png) | ![Vendor icon diagram](examples/vendor-icons.png) |
-| **Timeline** | **Layer stack** |
-| ![Timeline](examples/timeline.png) | ![Layer stack](examples/layers.png) |
-
 ## What's in it
 
-- **A house style** for engineering diagrams. Color means role (person, frontend, service, data store, queue, external, failure, network device, config) in a crisp tinted palette, people are pills rather than stick figures, every node has a name plus a technology line, and sync and async edges look different.
+- **A house style** for engineering diagrams. Color means role (person, frontend, service, data store, queue, external, failure, network device, config) in a crisp tinted palette, every node has a name plus a technology line, and sync and async edges look different.
 - **Six formats**, each with its own reference loaded only when needed: flow (boxes, arrows and zones, with recipes for architecture and C4, CI/CD, data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines), sequence, tables (ER diagrams), vendor icons (AWS, Azure, GCP, plus verified Kubernetes icons), timelines, and layer stacks. Shared style, layout, format and CLI references sit alongside.
-- **Templates** for each type, tested by rendering, which the agent copies instead of starting from an empty file.
-- **Scripts** (Python 3.8+, standard library only, so they run the same on macOS, Linux and Windows):
+- **Scripts & templates**: a template for each diagram type, tested by rendering, which the agent copies instead of starting from an empty file, and these scripts:
   - `render.py`: validate, then export a PNG/SVG/PDF to look at
   - `validate.py`: find the mistakes draw.io accepts silently (edges with no geometry, duplicate ids, dangling references, compressed pages)
   - `layout.py`: let draw.io place the nodes
   - `check.py`: confirm the tools are installed
   - `drawio.py`: find the draw.io binary on macOS, Linux, or Windows
+
+## Graph formats
+
+### Flow
+
+![Flow diagram](examples/flow.png)
+
+### Sequence
+
+![Sequence diagram](examples/sequence.png)
+
+### Tables
+
+![Table diagram](examples/tables.png)
+
+### Vendor icons
+
+![Vendor icon diagram](examples/vendor-icons.png)
+
+### Timeline
+
+![Timeline](examples/timeline.png)
+
+### Layer stack
+
+![Layer stack](examples/layers.png)
 
 ## Requirements
 
