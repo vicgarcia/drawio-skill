@@ -2,23 +2,13 @@
 
 An agent skill for software and infrastructure diagrams in [draw.io](https://www.drawio.com). The agent writes `.drawio` XML, renders it with the draw.io CLI, looks at the PNG, and fixes what it sees before handing the diagram over. Works the same in [Claude Code](https://claude.com/claude-code) and [pi](https://pi.dev).
 
-| System architecture | Sequence |
+| Flow | Sequence |
 |---|---|
-| ![System architecture](examples/system-architecture.png) | ![Sequence diagram](examples/sequence-place-order.png) |
-| **ER diagram** | **AWS deployment** |
-| ![ER diagram](examples/erd-orders.png) | ![AWS deployment](examples/aws-deployment.png) |
-| **CI/CD pipeline** | **State machine** |
-| ![CI/CD pipeline](examples/ci-cd-pipeline.png) | ![State machine](examples/state-machine.png) |
-| **Network / VPC** | **Kubernetes** |
-| ![Network diagram](examples/network-vpc.png) | ![Kubernetes diagram](examples/kubernetes.png) |
-| **Data pipeline** | **C4 system context** |
-| ![Data pipeline](examples/data-pipeline.png) | ![C4 system context](examples/c4-model-1.png) |
-| **C4 containers** | **C4 components** |
-| ![C4 containers](examples/c4-model-2.png) | ![C4 components](examples/c4-model-3.png) |
-| **Swimlanes** | **Timeline** |
-| ![Swimlanes](examples/swimlanes.png) | ![Timeline](examples/timeline.png) |
-| **Layer stack** | |
-| ![Layer stack](examples/layer-stack.png) | |
+| ![Flow diagram](examples/flow.png) | ![Sequence diagram](examples/sequence.png) |
+| **Tables** | **Vendor icons** |
+| ![Table diagram](examples/tables.png) | ![Vendor icon diagram](examples/vendor-icons.png) |
+| **Timeline** | **Layer stack** |
+| ![Timeline](examples/timeline.png) | ![Layer stack](examples/layers.png) |
 
 ## What's in it
 

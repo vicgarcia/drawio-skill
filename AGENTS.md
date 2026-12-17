@@ -10,7 +10,7 @@ skills/drawio/
 ├── references/       # loaded on demand: one per format (flow, sequence, tables, icons, timeline, layers), plus style, layout, format, cli, install
 ├── templates/        # one tested .drawio per diagram type
 └── scripts/          # python 3.8+, standard library only: drawio.py, check.py, validate.py, render.py, layout.py
-examples/             # PNG renders of the templates, for the README (NAME-N.png per page)
+examples/             # the README gallery: one render per format
 dev/                  # python generators for the templates (not installed)
 install.sh            # all | claude | pi
 ```
@@ -21,12 +21,19 @@ install.sh            # all | claude | pi
 - **Context.** SKILL.md stays short and routes to references. References are organized by visual format, not by technology: a new kind of diagram in an existing format is a recipe in that format's reference (usually `flow.md`) plus a template, not a new file. A new reference is only for a new format.
 - **Everything is tested by rendering.** Add an icon name, shape, or style to a reference only after rendering it and looking at the PNG. Note the draw.io version it was checked on (currently 31.7.0).
 - **Generators are the source.** Templates other than `system-architecture.drawio` are written by `dev/gen_*.py` (shared helpers and the palette in `dev/lib.py`). Change the generator and regenerate rather than hand-editing the `.drawio`: `python3 dev/gen_state.py skills/drawio/templates/state-machine.drawio`. Every generator must reproduce its committed file byte for byte.
-- **Templates and examples move together.** After changing a template, re-render it into `examples/`:
+- **One example per format.** `examples/` holds the README gallery: one render per format, named for the format, from one template each. After changing one of these templates, re-render its example:
   ```bash
-  python3 skills/drawio/scripts/render.py skills/drawio/templates/NAME.drawio -s 1.5 -o examples/NAME.png
+  python3 skills/drawio/scripts/render.py skills/drawio/templates/ci-cd-pipeline.drawio -s 1.5 -o examples/flow.png
   ```
-  A multi-page template renders to `examples/NAME-1.png`, `NAME-2.png`, and so on.
-  Every template must pass `validate.py` with no warnings.
+  | Example | Template |
+  |---|---|
+  | `flow.png` | `ci-cd-pipeline` |
+  | `sequence.png` | `sequence-place-order` |
+  | `tables.png` | `erd-orders` |
+  | `vendor-icons.png` | `aws-deployment` |
+  | `timeline.png` | `timeline` |
+  | `layers.png` | `layer-stack` |
+- **Templates validate clean.** Every template must pass `validate.py` with no warnings.
 - **Scripts:** Python 3.8+ (macOS ships 3.9), standard library only, so they run unchanged on macOS, Linux and Windows. `drawio.py` finds and runs the draw.io binary; the others import it. Pass paths to draw.io as arguments, never through a shell. `install.sh` stays bash (Git Bash on Windows); `.gitattributes` keeps it LF.
 - **Examples are fictional.** Templates and examples use an invented system (orders, payments, Acme). Never put diagrams of the owner's real projects in this repo.
 
