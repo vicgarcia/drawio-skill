@@ -1,0 +1,84 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="band-products" value="Products" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;" vertex="1" parent="1">
+      <mxGeometry x="20" y="20" width="1000" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="products-0" value="&lt;b&gt;Storefront&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Next.js&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#CFFAFE;strokeColor=#0891B2;fontColor=#164E63;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="190" y="38" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="products-1" value="&lt;b&gt;Mobile app&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;React Native&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#CFFAFE;strokeColor=#0891B2;fontColor=#164E63;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="390" y="38" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="products-2" value="&lt;b&gt;Admin console&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;React&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#CFFAFE;strokeColor=#0891B2;fontColor=#164E63;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="590" y="38" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="band-platform" value="Platform services" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;" vertex="1" parent="1">
+      <mxGeometry x="20" y="130" width="1000" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="platform-0" value="&lt;b&gt;Identity&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Go · OIDC&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="190" y="148" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="platform-1" value="&lt;b&gt;Orders&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Go&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="390" y="148" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="platform-2" value="&lt;b&gt;Payments&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Python&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="590" y="148" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="platform-3" value="&lt;b&gt;Notifications&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Node&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="790" y="148" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="band-runtime" value="Runtime" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;" vertex="1" parent="1">
+      <mxGeometry x="20" y="240" width="1000" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="runtime-0" value="&lt;b&gt;Kubernetes&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;EKS 1.31&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="190" y="258" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="runtime-1" value="&lt;b&gt;Service mesh&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Istio&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="390" y="258" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="runtime-2" value="&lt;b&gt;Event bus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Kafka · MSK&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="590" y="258" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="runtime-3" value="&lt;b&gt;Delivery&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Argo CD&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="790" y="258" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="band-data" value="Data" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;" vertex="1" parent="1">
+      <mxGeometry x="20" y="350" width="1000" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="data-0" value="&lt;b&gt;Relational&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;PostgreSQL · RDS&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="190" y="368" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="data-1" value="&lt;b&gt;Cache&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Redis&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="390" y="368" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="data-2" value="&lt;b&gt;Lake&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;S3 · Iceberg&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="590" y="368" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="data-3" value="&lt;b&gt;Search&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;OpenSearch&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="790" y="368" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="band-infra" value="Infrastructure" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=16;fontSize=12;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;" vertex="1" parent="1">
+      <mxGeometry x="20" y="460" width="1000" height="96" as="geometry" />
+    </mxCell>
+    <mxCell id="infra-0" value="&lt;b&gt;Network&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;VPC · CloudFront&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="190" y="478" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="infra-1" value="&lt;b&gt;Compute&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;EC2 · Graviton&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="390" y="478" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="infra-2" value="&lt;b&gt;Keys&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;KMS&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="590" y="478" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="infra-3" value="&lt;b&gt;Accounts&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;AWS Organizations&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="790" y="478" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="obs" value="&lt;b&gt;Observability&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;OpenTelemetry&lt;br&gt;Grafana · Loki&lt;br&gt;PagerDuty&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1040" y="20" width="130" height="536" as="geometry" />
+    </mxCell>
+    <mxCell id="sec" value="&lt;b&gt;Security&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;SSO · Okta&lt;br&gt;Vault&lt;br&gt;Snyk · Trivy&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1190" y="20" width="130" height="536" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

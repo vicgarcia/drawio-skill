@@ -1,0 +1,94 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="internet" value="&lt;b&gt;Internet&lt;/b&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1F5F9;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="20" y="175" width="150" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="vpc" value="VPC orders-prod · 10.0.0.0/16&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px&quot;&gt;us-east-1 · DNS hostnames on&lt;/span&gt;" style="rounded=1;arcSize=2;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#3B82F6;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;fontColor=#1D4ED8;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="210" y="30" width="1190" height="480" as="geometry" />
+    </mxCell>
+    <mxCell id="pub" value="Public subnet · 10.0.1.0/24&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px&quot;&gt;route 0.0.0.0/0 → igw&lt;/span&gt;" style="rounded=1;arcSize=2;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;fontColor=#14532D;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="90" width="260" height="400" as="geometry" />
+    </mxCell>
+    <mxCell id="app" value="App subnet · 10.0.10.0/24&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px&quot;&gt;route 0.0.0.0/0 → nat · 192.168.0.0/16 → vgw&lt;/span&gt;" style="rounded=1;arcSize=2;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;fontColor=#1E3A8A;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="780" y="90" width="260" height="400" as="geometry" />
+    </mxCell>
+    <mxCell id="data" value="Data subnet · 10.0.20.0/24&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px&quot;&gt;local routes only&lt;/span&gt;" style="rounded=1;arcSize=2;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;fontColor=#334155;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="90" width="220" height="400" as="geometry" />
+    </mxCell>
+    <mxCell id="igw" value="&lt;b&gt;Internet gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;igw&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=14;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="240" y="195" width="130" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw" value="&lt;b&gt;VPN gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;vgw · BGP&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=14;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="240" y="400" width="130" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="alb" value="&lt;b&gt;Load balancer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;ALB · TLS 443&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=14;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="440" y="195" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="nat" value="&lt;b&gt;NAT gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;nat · elastic IP&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=14;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="440" y="330" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="api" value="&lt;b&gt;orders-api&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;EC2 · ASG 3× · :8080&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="820" y="195" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="worker" value="&lt;b&gt;jobs-worker&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;EC2 · ASG 2×&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="820" y="330" width="180" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="pg" value="&lt;b&gt;orders-db&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;RDS PostgreSQL · :5432&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=12;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1190" y="180" width="160" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="redis" value="&lt;b&gt;cache&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;ElastiCache Redis · :6379&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=12;fillColor=#D1FAE5;strokeColor=#059669;fontColor=#064E3B;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1190" y="315" width="160" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="office" value="Office · 192.168.0.0/16&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:10px&quot;&gt;on-prem&lt;/span&gt;" style="rounded=1;arcSize=2;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#64748B;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;fontColor=#334155;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="20" y="570" width="400" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="eng" value="&lt;b&gt;Engineers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;office LAN&lt;/font&gt;" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EDE9FE;strokeColor=#7C3AED;fontColor=#4C1D95;strokeWidth=1.5;container=1;collapsible=0;spacingLeft=24;" vertex="1" parent="1">
+      <mxGeometry x="40" y="610" width="150" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="eng-glyph" value="" style="shape=actor;html=1;fillColor=#7C3AED;strokeColor=none;" vertex="1" parent="eng">
+      <mxGeometry x="16" y="16" width="22" height="28" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw" value="&lt;b&gt;Office router&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;customer gateway&lt;/font&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=14;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E0E7FF;strokeColor=#4F46E5;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="240" y="610" width="130" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="sg" value="&lt;b&gt;Security groups&lt;/b&gt;&lt;br&gt;sg-alb: 443 from 0.0.0.0/0&lt;br&gt;sg-app: 8080 from sg-alb · 22 from 192.168.0.0/16&lt;br&gt;sg-db: 5432, 6379 from sg-app" style="shape=note;size=14;whiteSpace=wrap;html=1;fontSize=10;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#78350F;" vertex="1" parent="1">
+      <mxGeometry x="780" y="570" width="340" height="76" as="geometry" />
+    </mxCell>
+    <mxCell id="e-inet-igw" value="443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="internet" target="igw">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-igw-alb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="igw" target="alb">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-alb-api" value="8080 · sg-app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;" edge="1" parent="1" source="alb" target="api">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-api-pg" value="5432 · sg-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;" edge="1" parent="1" source="api" target="pg">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-worker-redis" value="6379 · sg-db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;" edge="1" parent="1" source="worker" target="redis">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-worker-nat" value="egress 443" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="worker" target="nat">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-nat-igw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="nat" target="igw">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-eng-cgw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="eng" target="cgw">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-cgw-vgw" value="IPsec site-to-site" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cgw" target="vgw">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-vgw-worker" value="22 · sg-app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#475569;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="vgw" target="worker">
+      <mxGeometry x="0.2" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="910" y="430" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>
