@@ -1,6 +1,6 @@
 ---
 name: drawio
-description: Create, edit, and render draw.io diagrams (.drawio) for software and infrastructure work — system and service architecture, C4 models, cloud deployments (AWS, Azure, GCP), Kubernetes, networks and VPCs, data pipelines, CI/CD pipelines, swimlane processes, timelines and roadmaps, layered tech stacks, sequence diagrams, ER diagrams and database schemas, state machines, and flowcharts. Writes the XML directly, then renders it to PNG with the draw.io CLI to check the result. Use whenever the user asks for a diagram, chart of a system, or a .drawio file, or to export one to PNG, SVG, or PDF.
+description: Create, edit, and render draw.io diagrams (.drawio) for software and infrastructure work — system, service and cloud architecture with service icons (AWS, Azure, GCP, Kubernetes and every other draw.io icon library), C4 models, cloud deployments in the vendor's look, Kubernetes, networks and VPCs, data pipelines, CI/CD pipelines, swimlane processes, timelines and roadmaps, layered tech stacks, sequence diagrams, ER diagrams and database schemas, state machines, and flowcharts. Writes the XML directly, then renders it to PNG with the draw.io CLI to check the result. Use whenever the user asks for a diagram, chart of a system, or a .drawio file, or to export one to PNG, SVG, or PDF.
 compatibility: Requires draw.io desktop (its CLI renders and checks every diagram) and Python 3.8+ (standard library only). Linux without a display needs xvfb.
 allowed-tools: Bash(drawio *)
 ---
@@ -21,10 +21,11 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
 
    | Format | The user wants | Read | Templates |
    |---|---|---|---|
-   | Flow: boxes, arrows, zones | architecture and C4, CI/CD, data pipelines, networks and VPCs, Kubernetes, flowcharts, swimlanes, state machines, anything else with nodes and edges | `references/flow.md`, then the recipe for the kind | `system-architecture`, `c4-model`, `ci-cd-pipeline`, `data-pipeline`, `network-vpc`, `kubernetes`, `swimlanes`, `state-machine` |
+   | Architecture: house boxes with service icons | system, service and cloud architecture, C4 | `references/architecture.md`, `references/icon-catalog.md` | `system-architecture`, `architecture-aws`, `c4-model` |
+   | Flow: boxes, arrows, zones | CI/CD, data pipelines, networks and VPCs, Kubernetes, flowcharts, swimlanes, state machines, anything else with nodes and edges | `references/flow.md`, then the recipe for the kind | `ci-cd-pipeline`, `data-pipeline`, `network-vpc`, `kubernetes`, `swimlanes`, `state-machine` |
    | Sequence: lifelines over time | a request or protocol exchange between participants | `references/sequence.md` | `sequence-place-order` |
    | Tables: entities with rows | ER diagrams, database schemas, class diagrams | `references/tables.md` | `erd-orders` |
-   | Icons: nested cloud groups | an AWS, Azure or GCP deployment in the vendor's look | `references/icons.md` | `aws-deployment` |
+   | Icons: nested cloud groups | an AWS, Azure or GCP deployment in the vendor's look | `references/icons.md`, `references/icon-catalog.md` | `aws-deployment` |
    | Timeline: bars on a date grid | a roadmap, migration or launch plan, release history | `references/timeline.md` | `timeline` |
    | Layer stack: bands of tiles | a platform or tech stack, application layers, a capability map | `references/layers.md` | `layer-stack` |
 
@@ -58,7 +59,7 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
 - Ids are unique within a page. `source`, `target`, and `parent` must name ids that exist.
 - Children of containers use coordinates relative to the container.
 - Escape HTML in `value`: `&lt;b&gt;` for `<b>`, `&amp;` for `&`, `&quot;` for quotes. A literal `<` meant to show as text in an HTML label is escaped twice (`&amp;lt;`), or it vanishes as a tag.
-- Icon and shape names are not checked. A wrong name renders as a plain box. Use only the names verified in `references/icons.md`, or confirm new ones by rendering.
+- Icon and shape names are not checked. A wrong name renders as a plain box. Take every icon name from `references/icon-index.txt` (search it with grep; it lists every icon draw.io ships), and use no icon rather than a guessed one.
 - Leave XML comments out. draw.io drops them on save, so they only waste tokens.
 
 ## Other tools

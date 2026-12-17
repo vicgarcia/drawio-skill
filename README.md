@@ -5,7 +5,8 @@ An agent skill for software and infrastructure diagrams in [draw.io](https://www
 ## What's in it
 
 - **A house style** for engineering diagrams. Color means role (person, frontend, service, data store, queue, external, failure, network device, config) in a crisp tinted palette, every node has a name plus a technology line, and sync and async edges look different.
-- **Six formats**, each with its own reference loaded only when needed: flow (boxes, arrows and zones, with recipes for architecture and C4, CI/CD, data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines), sequence, tables (ER diagrams), icons (AWS, Azure, GCP, plus verified Kubernetes icons), timelines, and layer stacks. Shared style, layout, format and CLI references sit alongside.
+- **Seven formats**, each with its own reference loaded only when needed: architecture (system, cloud and C4 diagrams in the house style, with service icons in the boxes), flow (boxes, arrows and zones, with recipes for CI/CD, data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines), sequence, tables (ER diagrams), icons (the cloud vendor's own look), timelines, and layer stacks. Shared style, layout, format and CLI references sit alongside.
+- **Every draw.io icon**: an index of all 11,000 icons draw.io ships (AWS, Azure, GCP, Kubernetes, Alibaba, IBM, Cisco, SAP and more) that the agent searches, so it never guesses an icon name, plus a guide to which library to use for each platform.
 - **Scripts & templates**: a template for each diagram type, tested by rendering, which the agent copies instead of starting from an empty file, and these scripts:
   - `render.py`: validate, then export a PNG/SVG/PDF to look at
   - `validate.py`: find the mistakes draw.io accepts silently (edges with no geometry, duplicate ids, dangling references, compressed pages)
@@ -14,6 +15,10 @@ An agent skill for software and infrastructure diagrams in [draw.io](https://www
   - `drawio.py`: find the draw.io binary on macOS, Linux, or Windows
 
 ## Graph formats
+
+### Architecture
+
+![Architecture diagram](examples/architecture.png)
 
 ### Flow
 

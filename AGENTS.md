@@ -7,7 +7,7 @@ An agent skill for draw.io diagrams, installed by copying `skills/drawio/` into 
 ```
 skills/drawio/
 ├── SKILL.md          # short: workflow, silent-failure rules, index of references
-├── references/       # loaded on demand: one per format (flow, sequence, tables, icons, timeline, layers), plus style, layout, format, cli, install
+├── references/       # loaded on demand: one per format (architecture, flow, sequence, tables, icons, timeline, layers), plus style, layout, format, cli, install, and the icon catalogue (icon-catalog.md, icon-index.txt)
 ├── templates/        # one tested .drawio per diagram type
 └── scripts/          # python 3.8+, standard library only: drawio.py, check.py, validate.py, render.py, layout.py
 examples/             # the README gallery: one render per format
@@ -21,12 +21,14 @@ install.sh            # all | claude | pi
 - **Context.** SKILL.md stays short and routes to references. References are organized by visual format, not by technology: a new kind of diagram in an existing format is a recipe in that format's reference (usually `flow.md`) plus a template, not a new file. A new reference is only for a new format.
 - **Everything is tested by rendering.** Add an icon name, shape, or style to a reference only after rendering it and looking at the PNG. Note the draw.io version it was checked on (currently 31.7.0).
 - **Generators are the source.** Templates other than `system-architecture.drawio` are written by `dev/gen_*.py` (shared helpers and the palette in `dev/lib.py`). Change the generator and regenerate rather than hand-editing the `.drawio`: `python3 dev/gen_state.py skills/drawio/templates/state-machine.drawio`. Every generator must reproduce its committed file byte for byte.
+- **The icon index is generated** from the installed draw.io: `python3 dev/gen_icon_index.py /Applications/draw.io.app/Contents/Resources/app.asar skills/drawio/references/icon-index.txt`. Regenerate it when draw.io is upgraded, and update the version in `icon-catalog.md`. Never hand-edit it: a name in it must exist in draw.io.
 - **One example per format.** `examples/` holds the README gallery: one render per format, named for the format, from one template each. After changing one of these templates, re-render its example:
   ```bash
   python3 skills/drawio/scripts/render.py skills/drawio/templates/ci-cd-pipeline.drawio -s 1.5 -o examples/flow.png
   ```
   | Example | Template |
   |---|---|
+  | `architecture.png` | `architecture-aws` |
   | `flow.png` | `ci-cd-pipeline` |
   | `sequence.png` | `sequence-place-order` |
   | `tables.png` | `erd-orders` |

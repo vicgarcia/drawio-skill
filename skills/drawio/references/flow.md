@@ -1,6 +1,6 @@
 # Flow diagrams
 
-Boxes and arrows, grouped in zones. Most engineering diagrams use this format: architecture and C4, CI/CD and data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines. The first part of this file is the format. After it come **recipes**: what the zones, rows and labels mean for each kind of diagram, and which template to copy.
+Boxes and arrows, grouped in zones. Most engineering diagrams use this format: CI/CD and data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines. System architecture and C4 have their own format, `architecture.md`, which builds on this one. The first part of this file is the format. After it come **recipes**: what the zones, rows and labels mean for each kind of diagram, and which template to copy.
 
 ## The format
 
@@ -23,40 +23,6 @@ Boxes and arrows, grouped in zones. Most engineering diagrams use this format: a
 - [ ] Zones are titled and fit their contents
 - [ ] A legend when there are more than two roles or both edge styles
 - [ ] Rendered and checked: no label on a line or border, no edge through a node, no shared trunks
-
-## Recipe: system architecture and C4
-
-Templates: `templates/system-architecture.drawio` (one container-level diagram with a legend: the default for "draw the architecture") and `templates/c4-model.drawio` (three pages: system context, containers, components of one container, in C4 notation).
-
-**Pick one level** and keep every node at it:
-
-| Level | Question | Nodes |
-|---|---|---|
-| Context | What does our system talk to? | our system as **one** box, people, external systems (3–8 nodes) |
-| Container | What runs, and how do the parts talk? | deployable units: apps, services, databases, queues, plus externals (6–15) |
-| Component | What is inside one container? | its modules, handlers, workers, queues, inside its boundary (5–12) |
-| Deployment | Where does it run? | the host or cluster as the boundary, processes in it, third parties outside |
-
-"Container" means a deployable or runnable unit, not a Docker container. Most requests for an architecture diagram mean the container level.
-
-**Columns:** people and externals that call us (x=20) → frontends, clients, devices → gateways → services → stores, each store in the same row as its owner. Queues sit between producer and consumer, usually a row below the producer. Externals we call sit right of or below the boundary. Clients that are not ours (a vendor's app) are externals in the client column and may call our services directly.
-
-- One boundary per deployment or ownership unit, at most two deep.
-- Edges carry the protocol (`REST`, `gRPC`, `SQL`, `RESP`) or, for async, the event (`publish OrderPlaced`). One edge per pair, with the main protocol.
-- One client calling several servers (a browser loading media straight from a bucket) may need a perimeter route around the outside (`layout.md`).
-- **Component level:** when the parts form a loop (poll → queue → dispatch → run → outbox → deliver), lay it out as a ring: top row inbound, middle row the work, bottom row outbound, reading clockwise.
-- **Deployment view:** nodes are labeled with what runs inside (`gunicorn · Flask API + React build`). Webhooks from a third party enter at the entry point (nginx, the load balancer), not the app.
-
-**C4 notation**, when the user asks for C4:
-- Element labels have three lines: bold name, the type and technology in brackets, a one-line description. Types: `[Software System]`, `[Container: Go]`, `[Component: pgx]`, `[Software System · external]`. Boxes are 200×100 (240×160 for the system on the context page).
-  ```
-  &lt;b&gt;Orders API&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;[Container: Go]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Orders, pricing and payment intents&lt;/font&gt;
-  ```
-- Relationship labels have two lines, action then technology: `Charges cards&lt;br&gt;[HTTPS]`. Two short lines fit gaps where one long line would sit on a boundary.
-- Boundaries are titled `Commerce platform [Software System]` or `Orders API [Container: Go]`, with the bracket part not bold.
-- Colors stay the house roles, not C4's blue shades. Highlight our system on the context page with `strokeWidth=3`.
-- One page per level: context, containers, then one components page per container worth opening. An element keeps its name and description on every page.
-- Context page: our system in the middle, people stacked on the left entering at different heights, externals above, right and below.
 
 ## Recipe: CI/CD pipeline
 
@@ -112,7 +78,7 @@ Template: `templates/network-vpc.drawio`: a VPC with public, app and data subnet
 Template: `templates/kubernetes.drawio`: a cloud load balancer, Ingress, Service, Deployment with HPA, ConfigMap and Secret, a Postgres StatefulSet with its PVC, and an external secrets store.
 
 - Show objects, not pods: a Deployment labeled `3 replicas` stands for its pods.
-- Each object is a house-style box with its kind icon at the left (the pattern and verified `prIcon` names are in `icons.md`). Name is `metadata.name`; the technology line is the kind plus what matters (`Deployment · 3 replicas · :8080`). Ingress uses network colors, workloads service colors, StatefulSets for databases and PVCs store colors, ConfigMaps, Secrets and HPAs config colors.
+- Each object is a house-style box with its kind icon at the left (the pattern is in `architecture.md`, the `prIcon` names in `icon-catalog.md`). Name is `metadata.name`; the technology line is the kind plus what matters (`Deployment · 3 replicas · :8080`). Ingress uses network colors, workloads service colors, StatefulSets for databases and PVCs store colors, ConfigMaps, Secrets and HPAs config colors.
 - The cluster is a gray zone (`EKS cluster · prod`, second line version and nodes); each namespace a blue zone inside it, 60px apart when stacked.
 - The request path runs along one row: people → load balancer (outside the cluster) → Ingress → Service → Deployment → database.
 - Objects that modify a workload sit next to it: HPA above with a dashed edge down; ConfigMaps and Secrets below with edges labeled `env` or `mounted`; the PVC below its StatefulSet, `mounts`. Secret stores, registries and managed services are externals outside the cluster.

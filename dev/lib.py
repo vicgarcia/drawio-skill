@@ -95,3 +95,30 @@ def kind(d, id, k, name, tech, role, x, y, w=190, h=60, shape=BOX):
     """house-style node with a Kubernetes kind icon at the left, like the person pill"""
     d.v(id, label(name, tech), shape+colors(role)+'container=1;collapsible=0;spacingLeft=34;', x, y, w, h)
     d.v(id+'-icon', '', K8S.format(c=R[role][1], k=k), 12, (h-32)//2, 32, 32, parent=id)
+
+# architecture format: a house box with any icon at the left. Stencils take the role's stroke color;
+# image icons (image=img/lib/...) keep their own colors.
+def icon_style(icon, role):
+    if icon.startswith('img/'): return f'aspect=fixed;html=1;image;image={icon};'
+    return f'aspect=fixed;html=1;shape={icon};fillColor={R[role][1]};strokeColor=none;'
+def icon_box(d, id, icon, name, tech, role, x, y, w=210, h=60, shape=BOX, parent='1'):
+    d.v(id, label(name, tech), shape+colors(role)+'container=1;collapsible=0;spacingLeft=34;', x, y, w, h, parent=parent)
+    if icon.startswith('mxgraph.kubernetes.'):
+        st = K8S.format(c=R[role][1], k=icon.split('.')[-1])
+    else:
+        st = icon_style(icon, role)
+    d.v(id+'-icon', '', st, 12, (h-32)//2, 32, 32, parent=id)
+def legend(d, x, y, roles, edges=('sync', 'async')):
+    """roles: [(role, text)]; one swatch each, then a short line per edge style"""
+    names = {'person': 'Person', 'frontend': 'Frontend', 'service': 'Service', 'store': 'Data store', 'queue': 'Queue / topic',
+             'external': 'External', 'network': 'Network', 'config': 'Config', 'problem': 'Failure'}
+    w = 12 + len(roles)*94 + len(edges)*92
+    d.v('legend', '', 'rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;container=1;collapsible=0;', x, y, w, 50)
+    for i, role in enumerate(roles):
+        d.v('lg-'+role, names[role], BOX.replace('fontSize=12;', '')+colors(role)+'fontSize=10;'+('arcSize=50;' if role == 'person' else ''), 12+i*94, 12, 84, 26, parent='legend')
+    ex = 12 + len(roles)*94 + 6
+    for kind in edges:
+        st = (ASYNC if kind == 'async' else SYNC).replace('edgeStyle=orthogonalEdgeStyle;rounded=1;', '')
+        d.c.append(f'    <mxCell id="lg-{kind}" value="" style="{st}" edge="1" parent="legend">\n      <mxGeometry relative="1" as="geometry">\n        <mxPoint x="{ex}" y="25" as="sourcePoint" />\n        <mxPoint x="{ex+44}" y="25" as="targetPoint" />\n      </mxGeometry>\n    </mxCell>')
+        d.v(f'lg-{kind}-label', kind, 'text;html=1;fontSize=10;fontColor=#334155;align=left;verticalAlign=middle;', ex+48, 12, 40, 26, parent='legend')
+        ex += 92
