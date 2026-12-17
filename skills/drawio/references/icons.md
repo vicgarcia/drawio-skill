@@ -1,22 +1,10 @@
 # Icon diagrams
 
-Nested vendor group shapes (cloud → region → VPC → zone → subnet) holding vendor icons: the look of the AWS, Azure and GCP architecture guides. Use it when the user wants the cloud vendor's look, or asks for an "AWS diagram". For the same infrastructure in the house style (addresses, routes, ports), use the network recipe in `flow.md`.
+Nested vendor group shapes (cloud → region → VPC → zone → subnet) holding vendor icons: the look of the AWS, Azure and GCP architecture guides. Use it when the user wants the cloud vendor's look, or asks for an "AWS diagram". For a system's architecture in the house style with service icons in the boxes, use `architecture.md`; for the network itself (addresses, routes, ports), the network recipe in `flow.md`.
 
 Template: `templates/aws-deployment.drawio`. It covers AWS Cloud → region → VPC → two AZs → public, app, and data subnets, with an ALB, NAT gateways, ECS Fargate tasks, RDS primary/standby, and S3.
 
-This file also holds the verified Kubernetes icon names, which flow diagrams use inside house-style boxes.
-
-## Icon names fail silently
-
-Icon and group names are not checked when the file is written. A wrong name renders as a plain square, a broken image, or nothing at all. Use only names from the tables below, which were checked by rendering in draw.io desktop 31.7.0. For anything else, use a generic shape from `style.md` with a clear label, or render the icon on its own first to confirm it.
-
-| Pattern | A wrong name renders as |
-|---|---|
-| AWS `resIcon=…` | a plain filled square, no glyph |
-| AWS `shape=mxgraph.aws4.…` | a plain white box |
-| Azure `image=img/lib/…` | a broken-image placeholder |
-| GCP `prIcon=…` | nothing, just the label |
-| Kubernetes `prIcon=…` (below) | a plain heptagon, no glyph |
+Icon names come from `icon-catalog.md` (which library, how to write each kind) and `icon-index.txt` (every name draw.io ships). A wrong name fails silently, so copy names from the index.
 
 ## AWS
 
@@ -51,21 +39,21 @@ Label subnets with their purpose and CIDR: `App subnet 10.0.10.0/24`.
 </mxCell>
 ```
 
-Change `resIcon=` and set `fillColor` to the service's category color:
+Change `resIcon=` to any `mxgraph.aws4.` name from the index, and set `fillColor` to the service's category color:
 
-| Category | fillColor | Verified `resIcon=mxgraph.aws4.…` |
+| Category | fillColor | Examples `resIcon=mxgraph.aws4.…` |
 |---|---|---|
-| Compute | `#ED7100` | `ec2`, `lambda`, `fargate` |
-| Database | `#C925D1` | `rds`, `dynamodb` |
+| Compute | `#ED7100` | `ec2`, `lambda`, `fargate`, `ecs`, `eks` |
+| Database | `#C925D1` | `rds`, `aurora`, `dynamodb`, `elasticache` |
 | Storage | `#7AA116` | `s3` |
 | Networking | `#8C4FFF` | `cloudfront`, `api_gateway` |
 | App integration | `#E7157B` | `sqs`, `sns` |
 
 ### Standalone icons
 
-These are shapes of their own, not tiles. Use `shape=mxgraph.aws4.<name>;strokeColor=none;` with the fill shown:
+Resource icons (a load balancer, a gateway, a bucket) are drawn bare, not as tiles: `shape=mxgraph.aws4.<name>;strokeColor=none;` with the category color as fill:
 
-| Verified name | fillColor |
+| Example | fillColor |
 |---|---|
 | `application_load_balancer` | `#8C4FFF` |
 | `nat_gateway` | `#8C4FFF` |
@@ -90,7 +78,7 @@ Azure icons are images:
 </mxCell>
 ```
 
-Verified paths under `img/lib/azure2/`: `app_services/App_Services.svg`, `compute/Function_Apps.svg`, `databases/SQL_Database.svg`, `storage/Storage_Accounts.svg`. A bare `shape=mxgraph.azure.function_apps` renders as a plain blue square.
+Every path under `img/lib/azure2/` is in the index (`grep '^img/lib/azure2/' references/icon-index.txt | grep -i function`). Images keep their own colors. The older `mxgraph.azure` stencils are a different, dated set.
 
 ## Google Cloud
 
@@ -100,42 +88,9 @@ Verified paths under `img/lib/azure2/`: `app_services/App_Services.svg`, `comput
 </mxCell>
 ```
 
-Verified `prIcon` names: `compute_engine`, `cloud_storage`, `bigquery`. Guessed image paths such as `img/lib/gcp2/Compute_Engine.svg` do not work.
+`prIcon` takes any `mxgraph.gcp2.` name from the index (`compute_engine`, `cloud_storage`, `bigquery`, `cloud_sql`). The bare stencil (`shape=mxgraph.gcp2.compute_engine;fillColor=#4285F4;`) draws the icon larger. Guessed image paths such as `img/lib/gcp2/Compute_Engine.svg` do not exist.
 
-## Kubernetes
+## Other platforms
 
-In a flow diagram (`flow.md`, Kubernetes recipe), each object is a house-style box with the Kubernetes icon for its kind at the left, colored with the role's stroke color. The box is a container, so the icon moves with it, as with the person pill:
+Alibaba, IBM Cloud, OpenStack, SAP and the network vendors have libraries too (`icon-catalog.md`). Draw them bare, 48–56px, label below, inside house zones titled with the account or site, following the AWS layout rules above.
 
-```xml
-<mxCell id="deploy" value="&lt;b&gt;orders-api&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#475569&quot;&gt;Deployment · 3 replicas · :8080&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;container=1;collapsible=0;spacingLeft=34;" vertex="1" parent="1">
-  <mxGeometry x="1060" y="205" width="220" height="60" as="geometry" />
-</mxCell>
-<mxCell id="deploy-icon" value="" style="aspect=fixed;html=1;dashed=0;fillColor=#2563EB;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=deploy;" vertex="1" parent="deploy">
-  <mxGeometry x="12" y="14" width="32" height="32" as="geometry" />
-</mxCell>
-```
-
-The name is the object's `metadata.name`; the technology line is the kind plus what matters about it (replicas, port, size, schedule).
-
-| Kind | `prIcon=` | Role |
-|---|---|---|
-| Ingress | `ing` | network |
-| Service | `svc` | service |
-| Deployment | `deploy` | service |
-| Pod (when a bare pod matters) | `pod` | service |
-| CronJob | `cronjob` | service |
-| StatefulSet running a database | `sts` | store |
-| PersistentVolumeClaim | `pvc` | store |
-| ConfigMap | `cm` | config |
-| Secret | `secret` | config |
-| HorizontalPodAutoscaler | `hpa` | config |
-| Namespace (icon only, rarely needed) | `ns` | — |
-| Node | `node` | — |
-
-These names were checked by rendering in draw.io 31.7.0 with `shape=mxgraph.kubernetes.icon2`. Others from the same set probably work but render one alone first.
-
-For the vendor look instead, use the bare icon (48px, `verticalLabelPosition=bottom;verticalAlign=top;fontSize=10;`, `fillColor=#326CE5`) with gray zones for cluster and namespaces.
-
-## Anything not listed
-
-Use the house style from `style.md`. A correct plain box with a clear label is better than a guessed icon.
