@@ -55,7 +55,7 @@ Template: `templates/data-pipeline.drawio`: a SaaS source, an OLTP database and 
 
 ## Recipe: network and VPC
 
-Template: `templates/network-vpc.drawio`: a VPC with public, app and data subnets, internet, NAT and VPN gateways, a load balancer, an office network over a site-to-site VPN, and a security group note. For the AWS icon look instead, use `icons.md`.
+Template: `templates/network-vpc.drawio`: a VPC with public, app and data subnets, internet, NAT and VPN gateways, a load balancer, an office network over a site-to-site VPN, and a security group note. For the AWS icon look instead, use `deployment.md`.
 
 | Element | Shape |
 |---|---|

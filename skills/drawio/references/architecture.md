@@ -1,13 +1,13 @@
 # Architecture diagrams
 
-What a system is made of and how its parts talk: system and service architecture, cloud architecture, C4. It is the flow format (house-style boxes, roles, zones, arrows) plus two things from the icons format: an icon in each box that is a known product or cloud service, and the cloud vendor's group frames as boundaries.
+What a system is made of and how its parts talk: system and service architecture, cloud architecture, C4. It is the flow format (house-style boxes, roles, zones, arrows) plus two things from the deployment format: an icon in each box that is a known product or cloud service, and the cloud vendor's group frames as boundaries.
 
 Templates:
 - `templates/system-architecture.drawio`: one container-level diagram with a legend, no icons. The default for "draw the architecture" when the system is not tied to one cloud.
 - `templates/architecture-aws.drawio`: the same kind of diagram on AWS, with service icons in the boxes and the AWS Cloud and VPC frames as boundaries.
 - `templates/c4-model.drawio`: three pages in C4 notation: system context, containers, components of one container.
 
-For the cloud vendor's own look (bare icons, nested groups down to subnets), use `icons.md`. For processes, pipelines and lifecycles, use `flow.md`.
+For where a system runs in the cloud provider's own look (bare icons, nested groups down to subnets), use the deployment format, `deployment.md`. For processes, pipelines and lifecycles, use `flow.md`.
 
 ## Pick one level
 
@@ -54,7 +54,7 @@ A box for a known product or cloud service carries its icon at the left. The box
 
 ## Cloud boundaries
 
-On a single cloud, the vendor's group frames can serve as boundaries, with house boxes inside. On AWS: the AWS Cloud frame for the account and region, and the VPC frame for what runs in the network; groups and their styles are in `icons.md`. Two levels are enough here; leave subnets and availability zones to the network recipe (`flow.md`) or the icons format. Title them with two lines, the name and then the region, account or CIDR:
+On a single cloud, the vendor's group frames can serve as boundaries, with house boxes inside. On AWS: the AWS Cloud frame for the account and region, and the VPC frame for what runs in the network; groups and their styles are in `deployment.md`. Two levels are enough here; leave subnets and availability zones to the network recipe (`flow.md`) or the deployment format. Title them with two lines, the name and then the region, account or CIDR:
 
 ```
 AWS Cloud<br><span style="font-weight:normal;font-size:10px">us-east-1 · account orders-prod</span>

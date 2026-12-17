@@ -1,6 +1,6 @@
-# Icon diagrams
+# Deployment diagrams
 
-Nested vendor group shapes (cloud → region → VPC → zone → subnet) holding vendor icons: the look of the AWS, Azure and GCP architecture guides. Use it when the user wants the cloud vendor's look, or asks for an "AWS diagram". For a system's architecture in the house style with service icons in the boxes, use `architecture.md`; for the network itself (addresses, routes, ports), the network recipe in `flow.md`.
+Where a system runs, in the cloud provider's own look: nested vendor group shapes (cloud → region → VPC → zone → subnet) holding vendor icons: the look of the AWS, Azure and GCP architecture guides. Use it when the user wants the cloud vendor's look, or asks for an "AWS diagram". For a system's architecture in the house style with service icons in the boxes, use `architecture.md`; for the network itself (addresses, routes, ports), the network recipe in `flow.md`.
 
 Template: `templates/aws-deployment.drawio`. It covers AWS Cloud → region → VPC → two AZs → public, app, and data subnets, with an ALB, NAT gateways, ECS Fargate tasks, RDS primary/standby, and S3.
 

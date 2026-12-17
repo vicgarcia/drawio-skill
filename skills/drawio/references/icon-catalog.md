@@ -1,6 +1,6 @@
 # Icon catalogue
 
-Every icon draw.io ships, and how to write each kind. Used by the architecture format (an icon in each house box) and the icons format (bare vendor icons).
+Every icon draw.io ships, and how to write each kind. Used by the architecture format (an icon in each house box) and the deployment format (bare provider icons in nested groups).
 
 ## Finding an icon
 
@@ -28,8 +28,8 @@ A few vendor shapes are drawn by code and are not in the index. They take a name
 
 | Shape | Style | Parameter |
 |---|---|---|
-| AWS service tile (colored square with a white glyph) | `shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.<name>;` | any `mxgraph.aws4.` name; `fillColor` is the category color (`icons.md`) |
-| AWS group frame (cloud, region, VPC, subnet) | `shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.<group>;` | see `icons.md` |
+| AWS service tile (colored square with a white glyph) | `shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.<name>;` | any `mxgraph.aws4.` name; `fillColor` is the category color (`deployment.md`) |
+| AWS group frame (cloud, region, VPC, subnet) | `shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.<group>;` | see `deployment.md` |
 | Kubernetes object | `shape=mxgraph.kubernetes.icon2;prIcon=<kind>;` with `strokeColor=#ffffff` | a `mxgraph.kubernetes2.` name, see below |
 | GCP hexagon | `shape=mxgraph.gcp2.hexIcon;prIcon=<name>;` | a `mxgraph.gcp2.` name |
 

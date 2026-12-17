@@ -108,7 +108,7 @@ Coordinates may be negative. When a node needs more room on the left, move it to
 
 **Zone (the default for boundaries):** a plain rectangle declared **before** the nodes it covers, with `parent="1"`. The nodes are siblings that happen to sit inside it, so everything uses canvas coordinates and edges cross the boundary freely. XML order is z-order, so declaring the zone first keeps it behind.
 
-**Container:** a cell the nodes are children of (`parent="zone-id"`), with child coordinates relative to it. Use containers when the nesting is the point of the diagram (VPC → AZ → subnet in `icons.md`), or when the group should move as one unit in the editor. Edges between children of different containers still go at `parent="1"`.
+**Container:** a cell the nodes are children of (`parent="zone-id"`), with child coordinates relative to it. Use containers when the nesting is the point of the diagram (VPC → AZ → subnet in `deployment.md`), or when the group should move as one unit in the editor. Edges between children of different containers still go at `parent="1"`.
 
 **Swimlane:** a container with a header band (`swimlane;startSize=30;`). Use for lanes by actor or phase. Stack lanes at the same x with increasing y.
 
