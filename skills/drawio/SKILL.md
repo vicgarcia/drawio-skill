@@ -24,7 +24,7 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
    | Flow: boxes, arrows, zones | architecture and C4, CI/CD, data pipelines, networks and VPCs, Kubernetes, flowcharts, swimlanes, state machines, anything else with nodes and edges | `references/flow.md`, then the recipe for the kind | `system-architecture`, `c4-model`, `ci-cd-pipeline`, `data-pipeline`, `network-vpc`, `kubernetes`, `swimlanes`, `state-machine` |
    | Sequence: lifelines over time | a request or protocol exchange between participants | `references/sequence.md` | `sequence-place-order` |
    | Tables: entities with rows | ER diagrams, database schemas, class diagrams | `references/tables.md` | `erd-orders` |
-   | Vendor icons: nested cloud groups | an AWS, Azure or GCP deployment in the vendor's look | `references/icons.md` | `aws-deployment` |
+   | Icons: nested cloud groups | an AWS, Azure or GCP deployment in the vendor's look | `references/icons.md` | `aws-deployment` |
    | Timeline: bars on a date grid | a roadmap, migration or launch plan, release history | `references/timeline.md` | `timeline` |
    | Layer stack: bands of tiles | a platform or tech stack, application layers, a capability map | `references/layers.md` | `layer-stack` |
 

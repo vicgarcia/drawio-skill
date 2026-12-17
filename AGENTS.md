@@ -30,7 +30,7 @@ install.sh            # all | claude | pi
   | `flow.png` | `ci-cd-pipeline` |
   | `sequence.png` | `sequence-place-order` |
   | `tables.png` | `erd-orders` |
-  | `vendor-icons.png` | `aws-deployment` |
+  | `icons.png` | `aws-deployment` |
   | `timeline.png` | `timeline` |
   | `layers.png` | `layer-stack` |
 - **Templates validate clean.** Every template must pass `validate.py` with no warnings.

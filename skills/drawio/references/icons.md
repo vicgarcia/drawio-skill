@@ -1,4 +1,4 @@
-# Vendor icon diagrams
+# Icon diagrams
 
 Nested vendor group shapes (cloud → region → VPC → zone → subnet) holding vendor icons: the look of the AWS, Azure and GCP architecture guides. Use it when the user wants the cloud vendor's look, or asks for an "AWS diagram". For the same infrastructure in the house style (addresses, routes, ports), use the network recipe in `flow.md`.
 

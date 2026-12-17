@@ -5,7 +5,7 @@ An agent skill for software and infrastructure diagrams in [draw.io](https://www
 ## What's in it
 
 - **A house style** for engineering diagrams. Color means role (person, frontend, service, data store, queue, external, failure, network device, config) in a crisp tinted palette, every node has a name plus a technology line, and sync and async edges look different.
-- **Six formats**, each with its own reference loaded only when needed: flow (boxes, arrows and zones, with recipes for architecture and C4, CI/CD, data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines), sequence, tables (ER diagrams), vendor icons (AWS, Azure, GCP, plus verified Kubernetes icons), timelines, and layer stacks. Shared style, layout, format and CLI references sit alongside.
+- **Six formats**, each with its own reference loaded only when needed: flow (boxes, arrows and zones, with recipes for architecture and C4, CI/CD, data pipelines, networks, Kubernetes, flowcharts, swimlanes and state machines), sequence, tables (ER diagrams), icons (AWS, Azure, GCP, plus verified Kubernetes icons), timelines, and layer stacks. Shared style, layout, format and CLI references sit alongside.
 - **Scripts & templates**: a template for each diagram type, tested by rendering, which the agent copies instead of starting from an empty file, and these scripts:
   - `render.py`: validate, then export a PNG/SVG/PDF to look at
   - `validate.py`: find the mistakes draw.io accepts silently (edges with no geometry, duplicate ids, dangling references, compressed pages)
@@ -27,9 +27,9 @@ An agent skill for software and infrastructure diagrams in [draw.io](https://www
 
 ![Table diagram](examples/tables.png)
 
-### Vendor icons
+### Icons
 
-![Vendor icon diagram](examples/vendor-icons.png)
+![Icon diagram](examples/icons.png)
 
 ### Timeline
 
