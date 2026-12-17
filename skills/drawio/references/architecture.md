@@ -18,7 +18,7 @@ Keep every box at the same level:
 | Context | What does our system talk to? | our system as **one** box, people, external systems (3–8 boxes) |
 | Container | What runs, and how do the parts talk? | deployable units: apps, services, databases, queues, plus externals (6–15) |
 | Component | What is inside one container? | its modules, handlers, workers, queues, inside its boundary (5–12) |
-| Deployment | Where does it run? | the hosts, clusters or cloud services, with what runs on each |
+| Deployment | Where does it run? | the hosts, clusters or cloud services, with what runs on each, in the house style. For the cloud provider's own look, use the deployment format (`deployment.md`) |
 
 "Container" means a deployable or runnable unit, not a Docker container. Most requests for an architecture diagram mean the container level. Past about 15 boxes, split into pages of one file: an overview and one page per area, or one page per level.
 
