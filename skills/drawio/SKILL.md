@@ -2,7 +2,7 @@
 name: drawio
 description: Create, edit, and render draw.io diagrams (.drawio) for software and infrastructure work — system, service and cloud architecture with service icons (AWS, Azure, GCP, Kubernetes and every other draw.io icon library), C4 models, cloud deployments in the vendor's look, Kubernetes, networks and VPCs, data pipelines, CI/CD pipelines, swimlane processes, timelines and roadmaps, layered tech stacks, sequence diagrams, ER diagrams and database schemas, state machines, and flowcharts. Writes the XML directly, then renders it to PNG with the draw.io CLI to check the result. Use whenever the user asks for a diagram, chart of a system, or a .drawio file, or to export one to PNG, SVG, or PDF.
 compatibility: Requires draw.io desktop (its CLI renders and checks every diagram) and Python 3.8+ (standard library only). Linux without a display needs xvfb.
-allowed-tools: Bash(drawio *)
+allowed-tools: Bash(python3 *skills/drawio/scripts/*)
 ---
 
 # draw.io diagrams
@@ -17,7 +17,7 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
 
 ## Workflow
 
-1. **Pick the format**, read its reference, and copy the closest template from `templates/`:
+1. **Pick the format** and read its reference. Each format has templates in `templates/`: finished, tested diagrams to look at, not to copy. Open the closest one when you need to see how the reference's rules fit together (spacing, label positions, a tricky shape), then build your own diagram from the user's system. Never start from a template and rename its boxes: its layout fits its own example, and its invented names leak into yours.
 
    | Format | The user wants | Read | Templates |
    |---|---|---|---|

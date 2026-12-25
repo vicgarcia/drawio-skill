@@ -101,7 +101,7 @@ shape=note;size=14;whiteSpace=wrap;html=1;fontSize=10;fillColor=#FFFBEB;strokeCo
 
 ## Legend
 
-Add a legend when a diagram uses more than two roles or both edge styles: a light box (`strokeColor=#CBD5E1`) below the diagram with one swatch per role used and a short line per edge style. `templates/system-architecture.drawio` has one to copy (cells `legend` and `lg-*`). Show only what the diagram uses.
+Add a legend when a diagram uses more than two roles or both edge styles: a light box (`strokeColor=#CBD5E1`) below the diagram with one swatch per role used and a short line per edge style. `templates/system-architecture.drawio` has one to follow (cells `legend` and `lg-*`). Show only what the diagram uses.
 
 ## Typography
 

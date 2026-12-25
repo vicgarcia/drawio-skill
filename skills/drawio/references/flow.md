@@ -1,6 +1,6 @@
 # Flow diagrams
 
-Boxes and arrows, grouped in zones. Most engineering diagrams use this format: CI/CD and data pipelines, networks, Kubernetes, flowcharts and state machines. System architecture and C4 have their own format, `architecture.md`, which builds on this one; so do processes across actors, `swimlanes.md`. The first part of this file is the format. After it come **recipes**: what the zones, rows and labels mean for each kind of diagram, and which template to copy.
+Boxes and arrows, grouped in zones. Most engineering diagrams use this format: CI/CD and data pipelines, networks, Kubernetes, flowcharts and state machines. System architecture and C4 have their own format, `architecture.md`, which builds on this one; so do processes across actors, `swimlanes.md`. The first part of this file is the format. After it come **recipes**: what the zones, rows and labels mean for each kind of diagram, and which template shows it.
 
 ## The format
 

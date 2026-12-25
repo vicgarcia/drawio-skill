@@ -7,7 +7,7 @@ An agent skill for software and infrastructure diagrams in [draw.io](https://www
 - **A house style** for engineering diagrams. Color means role (person, frontend, service, data store, queue, external, failure, network device, config) in a crisp tinted palette, every node has a name plus a technology line, and sync and async edges look different.
 - **Eight formats**, each with its own reference loaded only when needed: architecture (system, cloud and C4 diagrams in the house style, with service icons in the boxes), flow (boxes, arrows and zones, with recipes for CI/CD, data pipelines, networks, Kubernetes, flowcharts and state machines), swimlanes (a process across teams, one lane per actor), sequence, tables (ER diagrams), deployment (where things run, in the cloud provider's own look), timelines, and layer stacks. Shared style, layout, format and CLI references sit alongside.
 - **Every draw.io icon**: an index of all 11,000 icons draw.io ships (AWS, Azure, GCP, Kubernetes, Alibaba, IBM, Cisco, SAP and more) that the agent searches, so it never guesses an icon name, plus a guide to which library to use for each platform.
-- **Scripts & templates**: a template for each diagram type, tested by rendering, which the agent copies instead of starting from an empty file, and these scripts:
+- **Scripts & templates**: a template for each diagram type, tested by rendering, which the agent studies as a worked example before drawing its own, and these scripts:
   - `render.py`: validate, then export a PNG/SVG/PDF to look at
   - `validate.py`: find the mistakes draw.io accepts silently (edges with no geometry, duplicate ids, dangling references, compressed pages)
   - `layout.py`: let draw.io place the nodes
