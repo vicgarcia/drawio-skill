@@ -26,7 +26,7 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
    | Swimlanes: steps in one lane per actor | a process across teams, roles or systems: who does each step, and the handoffs | `references/swimlanes.md` | `swimlanes` |
    | Sequence: lifelines over time | a request or protocol exchange between participants | `references/sequence.md` | `sequence-place-order` |
    | Tables: entities with rows | ER diagrams, database schemas, class diagrams | `references/tables.md` | `erd-orders` |
-   | Deployment: provider icons in nested cloud groups | where an AWS, Azure or GCP system runs, in the provider's own look | `references/deployment.md`, `references/icon-catalog.md` | `aws-deployment` |
+   | Deployment: provider icons in nested cloud groups | where an AWS, Azure or GCP system runs, in the provider's own look | `references/deployment.md`, then the provider's page: `references/cloud-aws.md`, `cloud-azure.md` or `cloud-gcp.md` | `aws-deployment` |
    | Timeline: bars on a date grid | a roadmap, migration or launch plan, release history | `references/timeline.md` | `timeline` |
    | Layer stack: bands of tiles | a platform or tech stack, application layers, a capability map | `references/layers.md` | `layer-stack` |
 

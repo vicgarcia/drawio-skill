@@ -67,13 +67,13 @@ A box for a known product or cloud service carries its icon at the left. The box
 
 ## Cloud boundaries
 
-On a single cloud, the vendor's group frames can serve as boundaries, with house boxes inside. On AWS: the AWS Cloud frame for the account and region, and the VPC frame for what runs in the network; groups and their styles are in `deployment.md`. Two levels are enough here; leave subnets and availability zones to the network recipe (`flow.md`) or the deployment format. Title them with two lines, the name and then the region, account or CIDR:
+On a single cloud, the vendor's group frames can serve as boundaries, with house boxes inside. On AWS: the AWS Cloud frame for the account and region, and the VPC frame for what runs in the network; groups and their styles are in `cloud-aws.md`. Two levels are enough here; leave subnets and availability zones to the network recipe (`flow.md`) or the deployment format. Title them with two lines, the name and then the region, account or CIDR:
 
 ```
 AWS Cloud<br><span style="font-weight:normal;font-size:10px">us-east-1 · account orders-prod</span>
 ```
 
-Add `container=0;` to a frame's style so it does not swallow the boxes drawn over it, and keep the boxes at `parent="1"`. Managed services outside the network (API gateways, queues, functions, object storage, identity) sit in the cloud frame but outside the VPC. On Azure and GCP, and across several clouds, use house zones titled with the subscription, project or provider.
+Add `container=0;` to a frame's style so it does not swallow the boxes drawn over it, and keep the boxes at `parent="1"`. Managed services outside the network (API gateways, queues, functions, object storage, identity) sit in the cloud frame but outside the VPC. On Azure and GCP, and across several clouds, use house zones titled with the subscription, project or provider. Icon names for each provider, including products whose icon goes by an older name, are in `cloud-aws.md`, `cloud-azure.md` and `cloud-gcp.md`.
 
 ## From a codebase
 
