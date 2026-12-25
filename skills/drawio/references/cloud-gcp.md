@@ -2,6 +2,8 @@
 
 Group styles, icons and names for Google Cloud. The rules every provider shares (nesting, icon sizes, layout) are in `deployment.md`. The architecture format uses the icon names here too.
 
+Template: `templates/gcp-deployment.drawio`. It covers project → VPC network → region → subnetwork → GKE cluster, with Cloud Load Balancing, a Kubernetes Service and Deployment, Cloud SQL and Memorystore in the region, and Pub/Sub and Cloud Storage beside the network.
+
 ## Groups
 
 Google Cloud's own look has no frame shapes: groups are flat tinted rectangles with no border and a small gray title, nested with 20px padding. Use this style with the fill for each kind of group:
@@ -27,21 +29,13 @@ These are the fills draw.io's Google Cloud sidebar uses (31.7.0). Nesting: proje
 
 ## Icons
 
-Prefer `mxgraph.gcp2` for products: it takes `fillColor=#4285F4`, so the page stays one blue. Use `mxgraph.gcp3` (45 multicolor icons, mostly categories) only for what gcp2 lacks. Draw a product bare:
+Prefer `mxgraph.gcp2` for products: it takes `fillColor=#4285F4`, so the page stays one blue. Use `mxgraph.gcp3` (45 multicolor icons, mostly categories) only for what gcp2 lacks. Each gcp2 product draws as a white glyph on a blue hexagon:
 
 ```
 shape=mxgraph.gcp2.compute_engine;fillColor=#4285F4;strokeColor=none;aspect=fixed;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=10;
 ```
 
-Or as a small glyph in a hexagon, Google's older product-card look:
-
-```xml
-<mxCell id="gce" value="Compute Engine" style="html=1;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;align=center;shape=mxgraph.gcp2.hexIcon;prIcon=compute_engine;fillColor=#4285F4;strokeColor=none;" vertex="1" parent="1">
-  <mxGeometry x="520" y="80" width="60" height="60" as="geometry" />
-</mxCell>
-```
-
-`prIcon` takes any `mxgraph.gcp2.` name from the index. Use one of the two looks per page. Guessed image paths such as `img/lib/gcp2/Compute_Engine.svg` do not exist.
+`shape=mxgraph.gcp2.hexIcon;prIcon=compute_engine;` draws the same icon, but smaller inside its box. Use the bare stencil, as the template does, and size it like any other icon. Guessed image paths such as `img/lib/gcp2/Compute_Engine.svg` do not exist.
 
 ## Names to know
 

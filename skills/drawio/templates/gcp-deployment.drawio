@@ -1,0 +1,76 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="users" value="&lt;b&gt;Users&lt;/b&gt;&lt;br&gt;web and mobile" style="aspect=fixed;html=1;fillColor=#4285F4;strokeColor=none;fontSize=11;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=mxgraph.gcp2.users;" vertex="1" parent="1">
+      <mxGeometry x="628" y="30" width="56" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="project" value="Project · acme-orders-prod" style="shape=rect;strokeColor=none;shadow=0;gradientColor=none;fontColor=#757575;align=left;verticalAlign=top;html=1;fontSize=10;spacingLeft=10;spacingTop=3;container=1;collapsible=0;fillColor=#F6F6F6;" vertex="1" parent="1">
+      <mxGeometry x="120" y="140" width="1100" height="740" as="geometry" />
+    </mxCell>
+    <mxCell id="lb" value="&lt;b&gt;Cloud Load Balancing&lt;/b&gt;&lt;br&gt;global HTTPS" style="aspect=fixed;html=1;fillColor=#4285F4;strokeColor=none;fontSize=11;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=mxgraph.gcp2.cloud_load_balancing;" vertex="1" parent="project">
+      <mxGeometry x="508" y="40" width="56" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="vpc" value="VPC network · orders-vpc" style="shape=rect;strokeColor=none;shadow=0;gradientColor=none;fontColor=#757575;align=left;verticalAlign=top;html=1;fontSize=10;spacingLeft=10;spacingTop=3;container=1;collapsible=0;fillColor=#E3F2FD;" vertex="1" parent="project">
+      <mxGeometry x="240" y="170" width="600" height="530" as="geometry" />
+    </mxCell>
+    <mxCell id="region" value="Region · us-central1" style="shape=rect;strokeColor=none;shadow=0;gradientColor=none;fontColor=#757575;align=left;verticalAlign=top;html=1;fontSize=10;spacingLeft=10;spacingTop=3;container=1;collapsible=0;fillColor=#ECEFF1;" vertex="1" parent="vpc">
+      <mxGeometry x="20" y="36" width="560" height="474" as="geometry" />
+    </mxCell>
+    <mxCell id="subnet" value="Subnetwork · orders-subnet · 10.10.0.0/20" style="shape=rect;strokeColor=none;shadow=0;gradientColor=none;fontColor=#757575;align=left;verticalAlign=top;html=1;fontSize=10;spacingLeft=10;spacingTop=3;container=1;collapsible=0;fillColor=#EDE7F6;" vertex="1" parent="region">
+      <mxGeometry x="20" y="36" width="520" height="292" as="geometry" />
+    </mxCell>
+    <mxCell id="gke" value="GKE cluster · orders-gke" style="shape=rect;strokeColor=none;shadow=0;gradientColor=none;fontColor=#757575;align=left;verticalAlign=top;html=1;fontSize=10;spacingLeft=10;spacingTop=3;container=1;collapsible=0;fillColor=#FCE4EC;" vertex="1" parent="subnet">
+      <mxGeometry x="20" y="32" width="480" height="240" as="geometry" />
+    </mxCell>
+    <mxCell id="svc" value="&lt;b&gt;orders-api&lt;/b&gt;&lt;br&gt;Service" style="aspect=fixed;html=1;dashed=0;fillColor=#326CE5;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=svc;fontSize=10;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="gke">
+      <mxGeometry x="212" y="44" width="48" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="api" value="&lt;b&gt;orders-api&lt;/b&gt;&lt;br&gt;Deployment · 3 pods" style="aspect=fixed;html=1;dashed=0;fillColor=#326CE5;strokeColor=#ffffff;shape=mxgraph.kubernetes.icon2;prIcon=deploy;fontSize=10;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="gke">
+      <mxGeometry x="212" y="150" width="48" height="48" as="geometry" />
+    </mxCell>
+    <mxCell id="sql" value="&lt;b&gt;Cloud SQL&lt;/b&gt;&lt;br&gt;PostgreSQL 16" style="aspect=fixed;html=1;fillColor=#4285F4;strokeColor=none;fontSize=11;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=mxgraph.gcp2.cloud_sql;" vertex="1" parent="region">
+      <mxGeometry x="150" y="378" width="56" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="redis" value="&lt;b&gt;Memorystore&lt;/b&gt;&lt;br&gt;Redis · sessions" style="aspect=fixed;html=1;fillColor=#4285F4;strokeColor=none;fontSize=11;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=mxgraph.gcp2.cloud_memorystore;" vertex="1" parent="region">
+      <mxGeometry x="330" y="378" width="56" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="pubsub" value="&lt;b&gt;Pub/Sub&lt;/b&gt;&lt;br&gt;order-events" style="aspect=fixed;html=1;fillColor=#4285F4;strokeColor=none;fontSize=11;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=mxgraph.gcp2.cloud_pubsub;" vertex="1" parent="project">
+      <mxGeometry x="40" y="300" width="56" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="gcs" value="&lt;b&gt;Cloud Storage&lt;/b&gt;&lt;br&gt;order receipts" style="aspect=fixed;html=1;fillColor=#4285F4;strokeColor=none;fontSize=11;fontColor=#3C4043;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;shape=mxgraph.gcp2.cloud_storage;" vertex="1" parent="project">
+      <mxGeometry x="40" y="620" width="56" height="56" as="geometry" />
+    </mxCell>
+    <mxCell id="e-users-lb" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;" edge="1" parent="1" source="users" target="lb">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-lb-svc" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lb" target="svc">
+      <mxGeometry x="-0.6" relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-svc-api" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="svc" target="api">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-api-sql" value="SQL :5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="sql">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="646.4" y="700" />
+          <mxPoint x="558" y="700" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-api-redis" value="RESP :6379" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="redis">
+      <mxGeometry x="0.8" relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="665.6" y="700" />
+          <mxPoint x="738" y="700" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e-api-pubsub" value="publish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=6 4;endArrow=open;endSize=8;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="pubsub">
+      <mxGeometry x="-0.5" relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="e-api-gcs" value="objects" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;fontSize=10;fontColor=#3C4043;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="api" target="gcs">
+      <mxGeometry x="-0.5" relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

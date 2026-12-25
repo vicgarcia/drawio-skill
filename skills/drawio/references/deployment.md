@@ -8,7 +8,7 @@ This page holds what is the same on every provider. Read it, then the provider's
 |---|---|---|---|---|
 | AWS | `cloud-aws.md` | draw.io's AWS group shapes | `mxgraph.aws4` stencils: tiles for services, bare for resources | `aws-deployment` |
 | Azure | `cloud-azure.md` | plain rectangles with the group's icon in the corner (draw.io has no Azure group shapes) | `img/lib/azure2/` images | `azure-deployment` |
-| Google Cloud | `cloud-gcp.md` | flat tinted zones, no borders | `mxgraph.gcp2` stencils in one blue | none |
+| Google Cloud | `cloud-gcp.md` | flat tinted zones, no borders | `mxgraph.gcp2` stencils in one blue | `gcp-deployment` |
 | Others | below | house zones | the platform's library from `icon-catalog.md` | none |
 
 Icon names come from `icon-index.txt` (every name draw.io ships) and `icon-catalog.md` (how to write each kind). A wrong name fails silently, so copy names from the index.
