@@ -6,6 +6,7 @@ Templates:
 - `templates/system-architecture.drawio`: one container-level diagram with a legend, no icons. The default for "draw the architecture" when the system is not tied to one cloud.
 - `templates/architecture-aws.drawio`: the same kind of diagram on AWS, with service icons in the boxes and the AWS Cloud and VPC frames as boundaries.
 - `templates/c4-model.drawio`: three pages in C4 notation: system context, containers, components of one container.
+- `templates/architecture-patterns.drawio`: three pages, one per common system shape that the default layout handles badly: an event bus, a monolith with workers, a shared database (see Common shapes).
 
 For where a system runs in the cloud provider's own look (bare icons, nested groups down to subnets), use the deployment format, `deployment.md`. For processes, pipelines and lifecycles, use `flow.md`.
 
@@ -31,6 +32,17 @@ Keep every box at the same level:
 - Edges carry the protocol (`REST`, `gRPC`, `SQL`, `RESP`) or, for async, the event (`publish OrderPlaced`). Sync solid, async dashed. One edge per pair, with the main protocol. Never draw the response as a second arrow.
 - One client calling several servers (a browser loading media straight from a bucket) may need a perimeter route around the outside (`layout.md`).
 - Add a legend (`style.md`) when the diagram uses more than two roles or both edge styles.
+
+## Common shapes
+
+The column layout above fits a gateway in front of a few services. Some systems have a shape of their own; recognize it before placing boxes, and lay it out this way:
+
+- **Event bus** (several services publish to and consume from one Kafka cluster, EventBridge bus or broker): the bus is one wide lying cylinder across the middle of the page, producers in a row above it, consumers in a row below. Each edge runs straight down into or out of the bus at its own service's x, labeled with the event, so no two edges share a line. Synchronous calls between producers stay in their row. Never draw the bus as a small box with every service wired to it: the edges pile into one point and their labels collide.
+- **Monolith with workers** (one app, a job queue, background workers): the app in the request row with its database to the right; the job queue below the app, the workers right of the queue and below the database. The app enqueues down, the queue feeds the workers to the right, and the workers reach the database straight up, so app and workers share it without crossing. Schedulers and cron go in the workers' technology line. Third parties the workers call sit to the right of the workers.
+- **Shared database** (several services or jobs on one database): stack the services in one column and make the database one tall cylinder beside them, spanning their rows, so each service's edge runs straight across at its own height. Label each edge with what that service touches (`SQL · invoices.*`, `SQL · read only`), and say who owns what in one note.
+- **Many services behind a gateway** (more than about six): stack the services in one column, grouped into zones by domain, and fan the gateway's edges out from its right side with both ends fixed (`layout.md`, Fan-out and fan-in), each labeled with its route. Past about 15 boxes, split into pages: the gateway and one zone per page, or an overview page with one box per domain.
+
+The bus edges attach to a lying cylinder, which needs the rotated constraints in `layout.md`; `templates/architecture-patterns.drawio` shows them.
 
 ## Boxes with icons
 

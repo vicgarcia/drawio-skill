@@ -21,7 +21,7 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
 
    | Format | The user wants | Read | Templates |
    |---|---|---|---|
-   | Architecture: house boxes with service icons | system, service and cloud architecture, C4 | `references/architecture.md`, `references/icon-catalog.md` | `system-architecture`, `architecture-aws`, `c4-model` |
+   | Architecture: house boxes with service icons | system, service and cloud architecture, C4 | `references/architecture.md`, `references/icon-catalog.md` | `system-architecture`, `architecture-aws`, `architecture-patterns`, `c4-model` |
    | Flow: boxes, arrows, zones | CI/CD, data pipelines, networks and VPCs, Kubernetes, flowcharts, state machines, anything else with nodes and edges | `references/flow.md`, then the recipe for the kind | `ci-cd-pipeline`, `data-pipeline`, `network-vpc`, `kubernetes`, `state-machine` |
    | Swimlanes: steps in one lane per actor | a process across teams, roles or systems: who does each step, and the handoffs | `references/swimlanes.md` | `swimlanes` |
    | Sequence: lifelines over time | a request or protocol exchange between participants | `references/sequence.md` | `sequence-place-order` |
