@@ -40,6 +40,7 @@ The column layout above fits a gateway in front of a few services. Some systems 
 - **Event bus** (several services publish to and consume from one Kafka cluster, EventBridge bus or broker): the bus is one wide lying cylinder across the middle of the page, producers in a row above it, consumers in a row below. Each edge runs straight down into or out of the bus at its own service's x, labeled with the event, so no two edges share a line. Synchronous calls between producers stay in their row. Never draw the bus as a small box with every service wired to it: the edges pile into one point and their labels collide.
 - **Monolith with workers** (one app, a job queue, background workers): the app in the request row with its database to the right; the job queue below the app, the workers right of the queue and below the database. The app enqueues down, the queue feeds the workers to the right, and the workers reach the database straight up, so app and workers share it without crossing. Schedulers and cron go in the workers' technology line. Third parties the workers call sit to the right of the workers.
 - **Shared database** (several services or jobs on one database): stack the services in one column and make the database one tall cylinder beside them, spanning their rows, so each service's edge runs straight across at its own height. Label each edge with what that service touches (`SQL · invoices.*`, `SQL · read only`), and say who owns what in one note.
+- **Call mesh** (two or more services calling the same set of others, like a frontend and a checkout service both calling cart, currency and shipping): the shared targets go in one column, and each caller enters them at its own entry point (`layout.md`, Two callers with the same targets). Past about four shared targets, give each caller its own page, or draw the frontend's calls and put the rest in a note.
 - **Many services behind a gateway** (more than about six): stack the services in one column, grouped into zones by domain, and fan the gateway's edges out from its right side with both ends fixed (`layout.md`, Fan-out and fan-in), each labeled with its route. Past about 15 boxes, split into pages: the gateway and one zone per page, or an overview page with one box per domain.
 
 The bus edges attach to a lying cylinder, which needs the rotated constraints in `layout.md`; `templates/architecture-patterns.drawio` shows them.
@@ -86,6 +87,17 @@ Read before drawing, and use the real names:
 | route and handler definitions | inbound edges and what calls them |
 | publish and subscribe calls, queue and topic names | async edges, labeled with the event |
 | Dockerfiles, build files, lockfiles | the technology line |
+
+When the repo has several ways to run:
+- **Draw production.** Use the production compose file, the main Procfile, or the base Kubernetes manifests. Leave out dev-only services (mail catchers, dev servers, tunnels, test databases), and name the other ways to run in the boundary's second title line (`also docker-stack.yml and k8s/`).
+- **Ports** on edges are the ones callers use in the deployment you drew.
+- **Optional parts** (enabled by a setting, an add-on, a kustomize component) go inside the boundary with `optional` in the technology line, or in a note when there are many.
+- **Pluggable backends** (storage on disk, S3, GCS or Azure) are one box listing the options in its technology line, with no icon.
+- **An external that both calls us and is called by us** (a messaging platform sending webhooks and receiving replies) goes in column 0, as a caller. Its outbound edge leaves the internal box's bottom and runs around the outside of the diagram (`layout.md`, perimeter routes).
+- **Wiring in Kubernetes** is in the environment of each Deployment: `*_ADDR`, `*_URL` and `*_HOST` variables name the services each one calls.
+- **A diagram already in the repo** is a hint, not a source: draw from the code, and mention what differs.
+
+A self-hosted system built from open-source parts usually gets no icons at all (`Boxes with icons`). That is still the architecture format.
 
 Leave out shared libraries, CI, logging and metrics agents, one-off scripts and anything the user did not ask about. Merge look-alike workers into one box (`Workers · 4 Celery queues`). A service that every other service calls (auth, config) gets one edge from the gateway, or a note, rather than an edge from everything.
 

@@ -30,6 +30,8 @@ Run `python3 scripts/check.py` once per session. If it reports draw.io missing, 
    | Timeline: bars on a date grid | a roadmap, migration or launch plan, release history | `references/timeline.md` | `timeline` |
    | Layer stack: bands of tiles | a platform or tech stack, application layers, a capability map | `references/layers.md` | `layer-stack` |
 
+   **Architecture or deployment?** Architecture is the default for any request about a system's architecture, on a cloud or not, with icons or not: it shows what talks to what. Use deployment only when the user asks for the provider's own look ("an AWS diagram", "in the AWS style") or for the network layout itself (regions, availability zones, subnets).
+
    When no recipe matches, use the flow format as it stands: roles from `style.md`, one main direction, zones for what belongs together.
 
    Always read `references/style.md` (the house style) and `references/layout.md` (spacing, routing, labels). Read `references/format.md` when you need a shape, connector, or container you have not used yet.

@@ -33,6 +33,7 @@ def main():
         else:
             print("display: none and xvfb-run missing - exports will fail (apt install xvfb)")
             status = 1
+    print("ready: draw.io can render here" if status == 0 else "not ready: fix the lines above")
     return status
 
 

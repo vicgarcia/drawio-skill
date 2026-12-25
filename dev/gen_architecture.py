@@ -13,7 +13,7 @@ icon_box(d,'db','mxgraph.aws4.rds','Orders DB','RDS PostgreSQL 16','store',1240,
 icon_box(d,'cache','mxgraph.aws4.elasticache','Session cache','ElastiCache Redis','store',1240,320,w=200)
 icon_box(d,'queue','mxgraph.aws4.sqs','order-events','SQS queue','queue',900,510,w=220)
 icon_box(d,'notifier','mxgraph.aws4.lambda','Notifier','Python · Lambda · SES','service',1240,510,w=200)
-d.v('stripe',label('Stripe','payments API · external'),BOX+colors('external'),1600,70,170,60)
+d.v('stripe',label('Stripe','payments API · external'),BOX+colors('external')+'dashed=1;',1600,70,170,60)
 d.e('e-web','HTTPS','customer','cdn')
 d.e('e-api','/api/*','cdn','apigw')
 d.e('e-idp','validate JWT','apigw','idp',extra=EX('t')+EN('b'))

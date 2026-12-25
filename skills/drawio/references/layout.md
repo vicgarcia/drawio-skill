@@ -6,16 +6,18 @@ Most broken diagrams are layout problems that only show up in the render. These 
 
 Place nodes on a grid and write coordinates straight into the XML. Do not narrate the arithmetic.
 
-- **Columns:** `x = 220 + col × 260` for 160px-wide nodes (100px gaps). Up to 220px wide nodes still fit.
-- **Rows:** `y = 40 + row × 120` for 70px-tall nodes (50px gaps).
+- **Column 0** (`x=20`) holds people and externals that call in, outside any boundary.
+- **Columns** are 260px apart for nodes up to 200px wide, leaving 60px gaps; widen a gap to fit its edge label (Spacing). With a 200px column 0: `x = 20, 280, 540, 800, …`.
+- **A boundary's left wall** sits between column 0 and the first column inside it, with room on its outer side for the incoming edge's label: the label's width plus 20px. Its first column starts 40px inside the wall. A pill at x=20–170 and a wall at x=220 fit `HTTPS`; `HTTP · WebSocket :8081` needs the wall at about 330, or the pill moved left (negative coordinates are fine).
+- **Rows:** `y = 40 + row × 120` for 60–70px-tall nodes. Under a boundary with a two-line title, the first row starts 80px below the boundary's top.
 - Center nodes of different heights on the row's centerline. A 90px cylinder next to a 70px service sits 10px higher.
-- Leave the first column (x=40) for actors and externals outside the boundary.
+- Bare icons with labels below them (the deployment format) need more room: columns 220px apart, rows 150px.
 
 ## Spacing
 
 | Gap between nodes | Use |
 |---|---|
-| 100px or more | any edge with a label: the label needs room on its own |
+| label width + 40px, at least 100px | any edge with a label: the label needs room on its own. At fontSize 10 a label is about 6px per character, so `SQL INSERT / UPDATE` (19 characters) needs about 155px |
 | 60–80px | unlabeled edges, crow's-foot ER edges |
 | 40px | siblings with no edge between them |
 | 20px | container wall to child |
@@ -40,7 +42,11 @@ exitX=1;exitY=0.3;exitDx=0;exitDy=0;   (upper edge)
 exitX=1;exitY=0.7;exitDx=0;exitDy=0;   (lower edge)
 ```
 
-**Fan-out and fan-in.** When one node feeds several stacked nodes (a trigger starting parallel jobs) or several feed one (jobs joining into a build), fix **both** ends: `exitX=1;exitY=0.5;` on the source and `entryX=0;entryY=0.5;` on each target. Without fixed entries, the router enters the outer nodes from the top and bottom and runs through the middle one. Leave at least 24px between the stacked nodes.
+**Fan-out and fan-in.** When one node feeds several stacked nodes (a trigger starting parallel jobs) or several feed one (jobs joining into a build), fix **both** ends: `exitX=1;exitY=0.5;` on the source and `entryX=0;entryY=0.5;` on each target. Without fixed entries, the router enters the outer nodes from the top and bottom and runs through the middle one. Leave at least 24px between the stacked nodes. Fanned-out edges share a trunk until they split, so put their labels near the targets (`x=0.6` on the geometry) and leave 140px or more between source and targets.
+
+**An edge that skips a column** (column 1 to column 3) is routed through the middle column's nodes unless told otherwise. Add a waypoint in the empty corridor just right of the source, so the edge turns there and runs along the gap.
+
+**Two callers with the same targets** (a frontend and a checkout service both calling cart, currency and shipping) merge into shared trunks, and the reader cannot tell who calls what. Give each caller its own entry point on the targets (one at `entryY=0.3`, the other at `entryY=0.7`), or, past about four shared targets, draw each caller's calls on its own page.
 
 **2. The default side runs into something:** a label, another node, or a busy area. Pick the side that has clear space:
 

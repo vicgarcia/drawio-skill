@@ -33,7 +33,9 @@ network:  shape=hexagon;perimeter=hexagonPerimeter2;fixedSize=1;size=14;whiteSpa
 config:   rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;strokeWidth=1.5;
 ```
 
-Sizes: services 160–200×70, stores 140–160×90, queues 160×60, people 150×60.
+Sizes: boxes 160–220×60–70 (at least 200 wide with an icon), stores 140–200×80–90, queues 160–220×60, people 150×60. Widen a box rather than let text wrap past its edge.
+
+**Role follows use.** A product takes the role of how this system uses it, not what it is: Redis used as a job queue is a queue, used as a cache a store. When one product does several jobs (queue, cache, pub/sub), draw one box in its main role and list the other uses in the technology line. Edge style follows the handoff, not the call: pushing onto a queue is async even when the client call itself is synchronous. A web app that serves pages or a single-page app to people is a frontend; one that only answers API calls is a service.
 
 ## People: the person pill
 
@@ -47,6 +49,8 @@ Do not use `shape=umlActor`. The stick figure clashes with the filled shapes aro
   <mxGeometry x="16" y="16" width="22" height="28" as="geometry" />
 </mxCell>
 ```
+
+The pill is 150 wide for short names. Widen it to 170 when the name or technology line is longer than about 14 characters, and 190 past about 18: the text starts after the glyph, so it runs out of room sooner than in a box.
 
 In sequence diagrams, a person is a lifeline with the violet header colors. In flowcharts, a person's action (such as "Owner merges") is a violet pill without the glyph.
 

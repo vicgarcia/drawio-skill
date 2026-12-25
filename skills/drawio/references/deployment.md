@@ -88,7 +88,44 @@ Every path under `img/lib/azure2/` is in the index (`grep '^img/lib/azure2/' ref
 </mxCell>
 ```
 
-`prIcon` takes any `mxgraph.gcp2.` name from the index (`compute_engine`, `cloud_storage`, `bigquery`, `cloud_sql`). The bare stencil (`shape=mxgraph.gcp2.compute_engine;fillColor=#4285F4;`) draws the icon larger. Guessed image paths such as `img/lib/gcp2/Compute_Engine.svg` do not exist.
+`prIcon` takes any `mxgraph.gcp2.` name from the index (`compute_engine`, `cloud_storage`, `bigquery`, `cloud_sql`), and draws a small glyph in a hexagon. The bare stencil (`shape=mxgraph.gcp2.compute_engine;fillColor=#4285F4;`) draws the icon larger. Guessed image paths such as `img/lib/gcp2/Compute_Engine.svg` do not exist.
+
+### Groups
+
+Google Cloud's own look has no frame shapes: zones are flat tinted rectangles with no border and a small gray title, nested with 20px padding. Use this style with the fill for each kind of zone:
+
+```
+shape=rect;strokeColor=none;shadow=0;gradientColor=none;fontColor=#757575;align=left;verticalAlign=top;html=1;fontSize=10;spacingLeft=10;spacingTop=3;container=1;collapsible=0;
+```
+
+| Zone | fillColor |
+|---|---|
+| Project, cloud service provider | `#F6F6F6` |
+| Region | `#ECEFF1` |
+| Zone (availability) | `#FFF3E0` |
+| Subnetwork | `#EDE7F6` |
+| Kubernetes cluster | `#FCE4EC` |
+| Pod | `#E8F5E9` |
+| Logical group of services | `#E3F2FD` |
+| Instance group | `#F9FBE7` |
+| Firewall | `#FBE9E7` |
+| Account | `#E8EAF6` |
+
+These are the fills draw.io's Google Cloud sidebar uses (31.7.0).
+
+### Icons
+
+Prefer `mxgraph.gcp2` for products: it takes `fillColor=#4285F4`, so the page stays one blue. Use `mxgraph.gcp3` (multicolor) only for what gcp2 lacks. Names to know, since gcp2 is older than some products:
+
+| Product | Name |
+|---|---|
+| GKE | `mxgraph.gcp2.container_engine` (or `mxgraph.gcp3.gke`) |
+| Memorystore | `mxgraph.gcp2.cloud_memorystore` |
+| Cloud Load Balancing | `mxgraph.gcp2.cloud_load_balancing` |
+| Container Registry | `mxgraph.gcp2.container_registry` (Artifact Registry has no icon) |
+| Users | `mxgraph.gcp2.users` |
+
+Workloads inside GKE are Kubernetes objects: draw them with the Kubernetes icons from `icon-catalog.md`, bare, 48px, `fillColor=#326CE5`, inside the cluster zone. Labels on bare icons are `fontSize=10`, name bold with the technology on a second line, the same for every icon on the page.
 
 ## Other platforms
 
