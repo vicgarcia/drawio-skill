@@ -57,7 +57,13 @@ Prefer the current library for each platform. Older ones stay in draw.io so old 
 | Messaging patterns | `mxgraph.eip` (enterprise integration patterns: channels, routers, translators) | |
 | Not for software diagrams | `bpmn`, `flowchart`, `basic`, `arrows`, `mockup`, `bootstrap`, `android`, `ios7`, `gmdl`, `sitemap`, `signs`, `floorplan`, `cabinets`, `electrical`, `pid`, `fluid_power`, `lean_mapping`, `img/lib/clip_art/` | |
 
-**Not in draw.io:** Oracle Cloud (OCI) service icons, and logos for most open-source products and SaaS: nginx, Go, Python, React, Kafka, Redis, Docker (only `img/lib/mscae/Docker.svg`), Stripe, Slack, Datadog, Cloudflare. A managed cloud service often has one (`mxgraph.aws4.elasticache_for_redis`, `mxgraph.aws4.managed_streaming_for_kafka`); otherwise name the product in the label and draw no icon.
+**Not in draw.io:** Oracle Cloud (OCI) service icons, and logos for most open-source products, languages and SaaS:
+
+- **Servers and data stores:** nginx, Apache Kafka, Redis, PostgreSQL, MySQL, RabbitMQ, Elasticsearch. Docker has only a dated `img/lib/mscae/Docker.svg`, and MongoDB only an old app-tile `mxgraph.webicons.mongodb`. `mxgraph.ibm_cloud.database--postgresql` and its siblings (`--mysql`, `--mongodb`, `--redis`, `--rabbit`, `--elastic`) draw letter badges such as "Pg", not logos: do not use them as product icons.
+- **Languages and frameworks:** Go, TypeScript, Rust, Node.js, React, Rails. Python, JavaScript, Ruby and PHP appear only as AWS SDK icons (`mxgraph.aws2.sdks.*`), which mean the SDK, not the language. Java has a logo (`mxgraph.weblogos.java`).
+- **Tools and SaaS:** Jenkins, Terraform, Stripe, Slack, Datadog, Cloudflare. GitHub and GitLab have logos (`mxgraph.weblogos.github`, `mxgraph.ibm_cloud.logo--gitlab`).
+
+A managed cloud service usually has one (`mxgraph.aws4.elasticache_for_redis`, `mxgraph.aws4.managed_streaming_for_kafka`, `img/lib/azure2/databases/Cache_Redis.svg`); otherwise name the product in the label and draw no icon.
 
 ## Kubernetes kinds
 
