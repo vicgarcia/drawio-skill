@@ -7,7 +7,7 @@ This page holds what is the same on every provider. Read it, then the provider's
 | Provider | Page | Groups | Icons | Template |
 |---|---|---|---|---|
 | AWS | `cloud-aws.md` | draw.io's AWS group shapes | `mxgraph.aws4` stencils: tiles for services, bare for resources | `aws-deployment` |
-| Azure | `cloud-azure.md` | plain rectangles with the group's icon in the corner (draw.io has no Azure group shapes) | `img/lib/azure2/` images | none |
+| Azure | `cloud-azure.md` | plain rectangles with the group's icon in the corner (draw.io has no Azure group shapes) | `img/lib/azure2/` images | `azure-deployment` |
 | Google Cloud | `cloud-gcp.md` | flat tinted zones, no borders | `mxgraph.gcp2` stencils in one blue | none |
 | Others | below | house zones | the platform's library from `icon-catalog.md` | none |
 
@@ -32,7 +32,8 @@ The providers use the same levels under different names, and nest them different
 
 ## Icons
 
-- Provider icons are bare, with the label below: 48px inside the innermost group, 56px elsewhere, `aspect=fixed`. AWS service tiles take their label on the right (`cloud-aws.md`).
+- Provider icons are bare: 48px inside the innermost group, 56px elsewhere, `aspect=fixed`.
+- Put labels on the right (`labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=4;`) when the main flow runs top to bottom, since an edge leaving an icon's bottom would cross a label below it. Put them below when the flow runs left to right. A side branch then leaves the icon on the side without the label.
 - Labels are fontSize 10–11, with the name bold and the technology on a second line, and the same layout for every icon on the page.
 - Use one provider's current library per page, and never mix in its older sets.
 - Workloads inside a managed Kubernetes cluster (EKS, AKS, GKE) are Kubernetes objects: use the Kubernetes icons from `icon-catalog.md`, bare, 48px, `fillColor=#326CE5`.
@@ -40,9 +41,9 @@ The providers use the same levels under different names, and nest them different
 
 ## Layout
 
-- Put zones (or subnets, on Azure and Google Cloud) side by side, and stack tiers inside each top to bottom: public, app, data. The 20px gap between them is a routing corridor.
+- On AWS, put zones side by side and stack the subnets inside each top to bottom: public, app, data. On Azure and Google Cloud the subnets are the tiers: stack them as full-width bands, top to bottom. The gap between groups is a routing corridor: 20px between zones, 40px between bands that a labeled edge crosses, so the label sits in the gap.
 - A load balancer that spans zones goes in the network, centered on the gap between them, with edges leaving its left and right sides.
-- Regional managed services outside the network (object storage, queues, managed databases without a private endpoint) go in the region, to the right of the network.
+- Managed services outside the network (object storage, queues, secrets) go in a column beside it, on the side away from the labels, and edges reach them from the top or bottom, not through their labels.
 - Users and the internet sit above the account group, with an edge entering the entry point (CDN, load balancer, gateway) from the top.
 - Edges are drawn at `parent="1"` even when both ends are inside groups (`layout.md`, Container).
 - Bare icons need more room than boxes: columns 220px apart, rows 150px (`layout.md`).

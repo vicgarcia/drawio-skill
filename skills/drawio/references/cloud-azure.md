@@ -2,6 +2,8 @@
 
 Group styles, icons and names for Azure. The rules every provider shares (nesting, icon sizes, layout) are in `deployment.md`. The architecture format uses the icon paths here too.
 
+Template: `templates/azure-deployment.drawio`. It covers subscription → resource group → virtual network → gateway, app and data subnets, with Front Door, Application Gateway, AKS, PostgreSQL, Cache for Redis, and Key Vault and a storage account beside the network.
+
 ## Groups
 
 draw.io has no Azure group shapes. Draw each group as a plain rectangle with the group's 20px icon in its top-left corner, the look of Microsoft's reference architectures. Every group shares this base style; add one line from the table:
